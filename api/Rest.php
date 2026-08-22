@@ -41,6 +41,12 @@ class Rest
       unset($data["total"],$data["data"]);
       return false;
     }
+    if(!is_array($response)||!isset($response["total"]))#unexpected response body
+    {
+      $data["success"] = false;
+      unset($data["total"],$data["data"]);
+      return false;
+    }
     if($response["total"]<=0)#no results
     {
       $data["success"] = true;
